@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Fix AI — Interactive Prototype</title>
+<style>
+:root{--navy:#101b3d;--blue:#3567f6;--cyan:#19b8c8;--bg:#f3f6fc;--ink:#182342;--muted:#71809e;--line:#e5eaf4;--white:#fff;--green:#159b72;--amber:#d28a18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:linear-gradient(160deg,#111c40,#182c5a);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#4c7cff,#18c2ce);display:grid;place-items:center;font-size:20px}.brand small{display:block;color:#aebce0;font-weight:500;font-size:10px;letter-spacing:1.6px;margin-top:3px}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#c7d2ee;text-align:left;padding:13px 14px;border-radius:12px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#2c4377;color:white}.side-note{margin-top:auto;color:#aebce0;font-size:12px;line-height:1.6;border-top:1px solid #344775;padding-top:18px}.main{padding:28px 34px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px}.top h1{font-size:25px;margin:5px 0 0}.profile{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.avatar{width:36px;height:36px;border-radius:50%;background:#dce6ff;color:#3159c9;display:grid;place-items:center;font-weight:800}.view{display:none}.view.active{display:block}.welcome{background:linear-gradient(110deg,#1c3c83,#386cf2 65%,#22b9c7);color:#fff;border-radius:22px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 12px 28px #315bd326}.welcome h2{font-size:24px;margin:6px 0}.welcome p{color:#e2eaff;margin:0;max-width:580px;line-height:1.55;font-size:14px}.welcome .bigicon{font-size:65px;opacity:.9}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:white}.whitebtn{background:white;color:#2854c7;margin-top:17px}.soft{background:#edf2ff;color:#315bd0}.danger{background:#fff0ee;color:#bf4a3e}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}.stat,.panel,.issuecard{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:26px;margin:7px 0 2px}.stat small{color:var(--muted);font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.sectionhead h3{margin:0;font-size:16px}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.panel h3{font-size:15px;margin:0 0 15px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{border:1px solid var(--line);background:#fbfcff;border-radius:13px;padding:15px;text-align:left;cursor:pointer;color:var(--ink)}.quick b{display:block;font-size:22px;margin-bottom:9px}.quick span{font-size:12px;font-weight:700}.feed{display:grid;gap:12px}.feedrow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.feedrow:last-child{border:0}.issueicon{width:38px;height:38px;background:#eef3ff;border-radius:12px;display:grid;place-items:center;font-size:18px}.feedrow div:nth-child(2){flex:1}.feedrow b{font-size:13px}.feedrow small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.pill{font-size:10px;padding:6px 9px;border-radius:20px;font-weight:800;white-space:nowrap}.submitted{background:#fff4df;color:#a86b08}.progress{background:#eaf0ff;color:#365ed0}.resolved{background:#e3f7ef;color:#13845f}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#53617e}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dfe5f0;border-radius:10px;background:#fff;font:inherit;font-size:13px;color:var(--ink);outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6d8dff;box-shadow:0 0 0 3px #3567f61a}.full{grid-column:1/-1}.hint{color:var(--muted);font-size:11px;margin-top:-3px}.notice{padding:13px 15px;background:#edf8ff;color:#35617d;border-radius:12px;font-size:12px;margin-bottom:15px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{color:var(--muted);font-weight:700}.table td{font-weight:600}.actions{display:flex;gap:6px}.smallbtn{border:0;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;background:#edf2ff;color:#315bd0}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14234b;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0003;font-size:13px;display:none;z-index:9}.footer{color:#9aa5ba;text-align:center;font-size:10px;margin:25px 0 0}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{padding:13px 15px;gap:12px}.brand{font-size:16px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px 12px}.side-note{display:none}.main{padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.welcome .bigicon{display:none}}
+@media(max-width:520px){.top{align-items:flex-start}.profile span{display:none}.top h1{font-size:21px}.welcome{padding:22px}.welcome h2{font-size:20px}.quick{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.stat{padding:14px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">✦</div><div>Campus Fix AI<small>SMART CAMPUS CARE</small></div></div>
+ <nav class="nav">
+  <button class="active" data-view="home">⌂ &nbsp; Dashboard</button>
+  <button data-view="report">＋ &nbsp; Report an Issue</button>
+  <button data-view="mine">▤ &nbsp; My Reports</button>
+  <button data-view="admin">▦ &nbsp; Management View</button>
+ </nav>
+ <div class="side-note">A better campus starts with one report.<br><b>Notice it. Report it. Track it. Fix it.</b><br><br>Prototype demonstration · 2026</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">CAMPUS ISSUE RESOLUTION</div><h1 id="pageTitle">Dashboard</h1></div><div class="profile"><span>Student Portal</span><div class="avatar">S</div></div></header>
+ <section class="view active" id="home">
+  <div class="welcome"><div><div class="eyebrow" style="color:#cfe0ff">WELCOME TO CAMPUS FIX AI</div><h2>Make your campus better, one report at a time.</h2><p>Report maintenance, cleanliness, water, network and other campus issues. Follow progress from submission to resolution.</p><button class="btn whitebtn" onclick="showView('report')">＋ Report an issue</button></div><div class="bigicon">🏫</div></div>
+  <div class="stats">
+   <div class="stat"><label>MY REPORTS</label><strong id="myTotal">2</strong><small>Reports submitted by you</small></div>
+   <div class="stat"><label>SUBMITTED</label><strong id="mySubmitted">1</strong><small>Awaiting review</small></div>
+   <div class="stat"><label>IN PROGRESS</label><strong id="myProgress">1</strong><small>Being worked on</small></div>
+   <div class="stat"><label>RESOLVED</label><strong id="myResolved">0</strong><small>Successfully completed</small></div>
+  </div>
+  <div class="sectionhead"><h3>Quick actions</h3></div>
+  <div class="panel"><div class="quick"><button onclick="showView('report')"><b>📝</b><span>Submit a new report →</span></button><button onclick="showView('mine')"><b>📍</b><span>Track my reports →</span></button><button onclick="showView('admin')"><b>🛠️</b><span>Open management view →</span></button></div></div>
+  <div class="grid2">
+   <div><div class="sectionhead"><h3>Recent activity</h3><button class="btn soft" onclick="showView('mine')">View all</button></div><div class="panel"><div class="feed" id="recentFeed"></div></div></div>
+   <div><div class="sectionhead"><h3>How it works</h3></div><div class="panel"><div class="feed"><div class="feedrow"><div class="issueicon">📝</div><div><b>1. Report</b><small>Choose category, location and describe the issue.</small></div></div><div class="feedrow"><div class="issueicon">👩‍🔧</div><div><b>2. Review</b><small>Authorized staff review and assign the report.</small></div></div><div class="feedrow"><div class="issueicon">📊</div><div><b>3. Track</b><small>Check status updates until it is resolved.</small></div></div></div></div></div>
+  </div>
+ </section>
+ <section class="view" id="report">
+  <div class="notice">ℹ️ Please provide clear details so the responsible campus team can understand and act on the issue. Photo evidence is optional.</div>
+  <div class="panel"><h3>📝 Report a campus issue</h3><form id="reportForm">
+   <div class="formgrid">
+    <div class="field"><label>ISSUE CATEGORY *</label><select id="category" required><option value="">Select category</option><option>Electrical</option><option>Water / Plumbing</option><option>Cleanliness</option><option>Furniture</option><option>Network / Wi-Fi</option><option>Safety</option><option>Other</option></select></div>
+    <div class="field"><label>CAMPUS LOCATION *</label><select id="location" required><option value="">Select location</option><option>A Block</option><option>H Block</option><option>N Block</option><option>P Block</option><option>U Block</option><option>Library — 2 floors</option><option>Boys’ Hostel</option><option>Girls’ Hostel</option></select></div>
+    <div class="field full"><label>ISSUE DESCRIPTION *</label><textarea id="description" required placeholder="Explain what happened and where it can be found..."></textarea><span class="hint">Keep it short and specific. Do not include private or sensitive information.</span></div>
+    <div class="field full"><label>PHOTO EVIDENCE (OPTIONAL)</label><input type="file" id="photo" accept="image/*"><span class="hint">Demo only — file is not uploaded to a server.</span></div>
+   </div>
+   <button class="btn primary" type="submit">Submit report →</button> <button class="btn soft" type="reset">Clear form</button>
+  </form></div>
+ </section>
+ <section class="view" id="mine">
+  <div class="sectionhead"><h3>Your submitted reports</h3><button class="btn primary" onclick="showView('report')">＋ New report</button></div>
+  <div class="panel tablewrap"><table class="table"><thead><tr><th>REPORT ID</th><th>ISSUE</th><th>LOCATION</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="myRows"></tbody></table><div id="myEmpty" class="empty" style="display:none">No reports yet. Submit your first campus issue.</div></div>
+ </section>
+ <section class="view" id="admin">
+  <div class="notice">🔒 Illustrative management dashboard. In a live system, staff access and permissions must be enforced securely by the backend.</div>
+  <div class="stats">
+   <div class="stat"><label>TOTAL REPORTS</label><strong id="allTotal">4</strong><small>Demo records</small></div>
+   <div class="stat"><label>SUBMITTED</label><strong id="allSubmitted">2</strong><small>Awaiting review</small></div>
+   <div class="stat"><label>IN PROGRESS</label><strong id="allProgress">1</strong><small>Action underway</small></div>
+   <div class="stat"><label>RESOLVED</label><strong id="allResolved">1</strong><small>Marked complete</small></div>
+  </div>
+  <div class="panel tablewrap"><h3>Management — review and update reports</h3><table class="table"><thead><tr><th>ID</th><th>CATEGORY</th><th>LOCATION</th><th>DESCRIPTION</th><th>STATUS</th><th>UPDATE</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+ </section>
+ <div class="footer">CAMPUS FIX AI · INTERACTIVE FRONT-END PROTOTYPE · SAMPLE DATA ONLY</div>
+</main>
+</div><div class="toast" id="toast"></div>
+<script>
+let reports=[
+{id:"CF-1001",category:"Electrical",location:"A Block",description:"A corridor light is not working near the main staircase.",status:"In Progress",date:"09 Dec 2026",mine:true},
+{id:"CF-1002",category:"Cleanliness",location:"Library — 2 floors",description:"Please arrange cleaning near the reading area.",status:"Submitted",date:"08 Dec 2026",mine:true},
+{id:"CF-1003",category:"Water / Plumbing",location:"H Block",description:"Water tap needs maintenance near the wash area.",status:"Submitted",date:"08 Dec 2026",mine:false},
+{id:"CF-1004",category:"Furniture",location:"P Block",description:"A classroom desk needs repair.",status:"Resolved",date:"07 Dec 2026",mine:false}
+];
+const $=id=>document.getElementById(id);
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent={home:'Dashboard',report:'Report an Issue',mine:'My Reports',admin:'Management View'}[name];render();}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function pill(status){return `<span class="pill ${status==='Resolved'?'resolved':status==='In Progress'?'progress':'submitted'}">${status}</span>`}
+function render(){
+ const mine=reports.filter(r=>r.mine),count=s=>mine.filter(r=>r.status===s).length;
+ $('myTotal').textContent=mine.length;$('mySubmitted').textContent=count('Submitted');$('myProgress').textContent=count('In Progress');$('myResolved').textContent=count('Resolved');
+ $('allTotal').textContent=reports.length;$('allSubmitted').textContent=reports.filter(r=>r.status==='Submitted').length;$('allProgress').textContent=reports.filter(r=>r.status==='In Progress').length;$('allResolved').textContent=reports.filter(r=>r.status==='Resolved').length;
+ $('myRows').innerHTML=mine.map(r=>`<tr><td>${r.id}</td><td>${r.category}</td><td>${r.location}</td><td>${r.date}</td><td>${pill(r.status)}</td></tr>`).join('');
+ $('myEmpty').style.display=mine.length?'none':'block';
+ $('adminRows').innerHTML=reports.map(r=>`<tr><td>${r.id}</td><td>${r.category}</td><td>${r.location}</td><td>${r.description}</td><td>${pill(r.status)}</td><td><div class="actions"><button class="smallbtn" onclick="updateStatus('${r.id}','In Progress')">In progress</button><button class="smallbtn" onclick="updateStatus('${r.id}','Resolved')">Resolve</button></div></td></tr>`).join('');
+ $('recentFeed').innerHTML=mine.slice().reverse().slice(0,3).map(r=>`<div class="feedrow"><div class="issueicon">${r.category==='Electrical'?'💡':r.category==='Cleanliness'?'🧹':'🛠️'}</div><div><b>${r.category} · ${r.location}</b><small>${r.id} · ${r.date}</small></div>${pill(r.status)}</div>`).join('');
+}
+function updateStatus(id,status){let r=reports.find(x=>x.id===id);r.status=status;render();toast(`${id} updated to ${status}`)}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
+$('reportForm').addEventListener('submit',e=>{e.preventDefault();let r={id:'CF-'+(1005+reports.length-4),category:$('category').value,location:$('location').value,description:$('description').value,status:'Submitted',date:'09 Dec 2026',mine:true};reports.push(r);e.target.reset();showView('mine');toast(`Report ${r.id} submitted successfully!`);});
+render();
+</script>
+</body></html>
